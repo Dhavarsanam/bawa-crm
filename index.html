@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111a2e" />
+    <title>Bawa Menswear CRM</title>
+    <link rel="icon" href="./favicon.svg" />
+    <!-- Splash styles are inline so it paints before the app bundle loads. -->
+    <style>
+      #splash { position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:radial-gradient(circle at 50% 40%,#1c2947,#111a2e 60%,#0a0f1d); font-family:Georgia,serif; transition:opacity .5s ease, visibility .5s; }
+      #splash.hide { opacity:0; visibility:hidden; }
+      #splash .mark { width:92px; height:92px; border-radius:26px; display:grid; place-items:center; background:linear-gradient(145deg,#eccd8a,#b8893b); color:#111a2e; font-size:52px; font-weight:700; box-shadow:0 20px 50px -15px rgba(212,168,87,.6); animation:pop .7s cubic-bezier(.2,1.4,.4,1) both; }
+      #splash .name { color:#fff; font-size:34px; letter-spacing:.34em; padding-left:.34em; margin-top:10px; animation:up .6s .25s ease both; }
+      #splash .sub { color:#d4a857; font:600 12px system-ui,sans-serif; letter-spacing:.6em; padding-left:.6em; animation:up .6s .4s ease both; }
+      #splash .bar { width:160px; height:2px; margin-top:26px; background:rgba(255,255,255,.12); overflow:hidden; border-radius:2px; }
+      #splash .bar i { display:block; height:100%; background:#d4a857; transform-origin:left; animation:load 1.8s ease both; }
+      @keyframes pop { from { opacity:0; transform:scale(.6) } }
+      @keyframes up { from { opacity:0; transform:translateY(12px) } }
+      @keyframes load { from { transform:scaleX(0) } }
+      @media (prefers-reduced-motion:reduce) { #splash, #splash * { animation:none !important; transition:none !important; } }
+      @media print { #splash { display:none; } }
+    </style>
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true">
+      <div class="mark">B</div>
+      <div class="name">BAWA</div>
+      <div class="sub">MENSWEAR</div>
+      <div class="bar"><i></i></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
